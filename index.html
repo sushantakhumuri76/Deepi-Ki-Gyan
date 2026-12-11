@@ -3,522 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1e3a8a">
 <title>Deepi Roshan Gyan World</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { background: #eef2ff; color: #0f172a; padding-bottom: 90px; }
-  .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6); color: #ffffff; padding: 18px 16px 22px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
-  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .badge { display: inline-block; background: #facc15; color: #0f172a; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
-  .hero h1 { font-size: 21px; font-weight: bold; }
-  .hero p { font-size: 13px; color: #dbeafe; margin-top: 3px; }
-  .top-btns { display: flex; flex-direction: column; gap: 7px; }
-  .pill-btn { background: #ffffff; color: #1e3a8a; border: none; border-radius: 20px; padding: 7px 12px; font-size: 12px; font-weight: bold; cursor: pointer; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; margin-left: 4px; }
-  .cat-bar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 4px; }
-  .cat-pill { background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 7px 13px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; }
-  .cat-pill.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
-  .container { max-width: 620px; margin: 0 auto; padding: 10px 14px; }
-  .status-box { background: #dbeafe; color: #1e3a8a; border-left: 4px solid #2563eb; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: bold; margin-bottom: 12px; }
-  .card { background: #ffffff; border-radius: 18px; padding: 15px; margin-bottom: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-  .lbl { display: block; font-size: 14px; font-weight: bold; color: #1e293b; margin-bottom: 8px; }
-  .row { display: flex; gap: 8px; }
-  textarea { flex: 1; min-height: 72px; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; font-size: 15px; background: #f8fafc; }
-  .mic-btn { width: 50px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #e2e8f0; font-size: 22px; cursor: pointer; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 13px; }
-  .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 16px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
-  .btn-grid { display: flex; gap: 10px; }
-  .btn-blue { flex: 1.3; background: #2563eb; color: #ffffff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .btn-gold { flex: 1; background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .btn-red { background: #ef4444; color: #ffffff; border: none; border-radius: 10px; padding: 7px 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
-  .btn-sky { background: #0ea5e9; color: #ffffff; border: none; border-radius: 10px; padding: 7px 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
-  .ans-box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px; border-radius: 10px; font-size: 15px; line-height: 1.6; margin-top: 10px; white-space: pre-wrap; }
-  .q-opt { display: block; width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 11px; margin-bottom: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
-  .fab { position: fixed; bottom: 16px; right: 16px; background: linear-gradient(135deg, #ec4899, #7e22ce); color: #ffffff; border: 2px solid #ffffff; border-radius: 28px; padding: 11px 18px; font-size: 14px; font-weight: bold; cursor: pointer; z-index: 50; }
-  .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.65); display: none; padding: 16px; z-index: 100; overflow-y: auto; }
-  .modal-card { background: #ffffff; max-width: 500px; margin: 30px auto; border-radius: 18px; padding: 16px; }
-  .inp { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin: 10px 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #eef2ff; color: #1e293b; padding-bottom: 90px; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; padding: 18px 16px 22px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 15px rgba(30,58,138,0.25); }
+  .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .badge { background: #facc15; color: #1e3a8a; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+  .top-btns { display: flex; gap: 8px; }
+  .pill-btn { background: #fff; color: #1e3a8a; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .pill-btn:active { transform: scale(0.95); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .dot.online { background: #22c55e; }
+  .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .header p { font-size: 13px; opacity: 0.9; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 6px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-btn { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .cat-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .card { background: #fff; margin: 12px 16px; padding: 16px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  .label { font-size: 14px; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; display: block; }
+  .input-wrap { display: flex; gap: 8px; align-items: stretch; }
+  textarea { flex: 1; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 15px; resize: none; height: 78px; outline: none; }
+  textarea:focus { border-color: #3b82f6; }
+  .mic-btn { width: 52px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mic-btn.listening { background: #fee2e2; border-color: #ef4444; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .chip:active { background: #dbeafe; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn-ans { flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(37,99,235,0.3); }
+  .btn-quiz { flex: 1; background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-ans:active, .btn-quiz:active { transform: scale(0.97); }
+  .panel { display: none; }
+  .panel.show { display: block; }
+  .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+  .btn-back { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-speak { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .ans-text { font-size: 15px; line-height: 1.65; color: #1e293b; white-space: pre-line; }
+  .quiz-q { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #1e3a8a; }
+  .opt-btn { width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 12px; border-radius: 12px; margin-bottom: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .opt-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+  .guru-fab { position: fixed; bottom: 18px; right: 16px; background: linear-gradient(135deg, #ec4899, #7e22ce); color: #fff; border: none; padding: 13px 18px; border-radius: 30px; font-size: 14px; font-weight: 800; box-shadow: 0 6px 20px rgba(126,34,206,0.4); cursor: pointer; z-index: 50; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .modal input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin: 10px 0; }
+  .status-bar { background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 700; text-align: center; padding: 6px; }
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <div class="hero-top">
-    <div>
-      <span class="badge">ODISHA'S #1</span>
-      <h1>Deepi Roshan Gyan World</h1>
-      <p id="heroSub">&#2822;&#2849;&#2861;&#2878;&#2856;&#2893;&#2872; &#2870;&#2879;&#2837;&#2893;&#2871;&#2878; &#2835; &#2844;&#2893;&#2846;&#2878;&#2856; &#2844;&#2839;&#2852; (Advance Learning)</p>
-    </div>
+<div class="status-bar" id="statusBar">Ready! &#128640; Tap any button below</div>
+
+<div class="header">
+  <div class="top-row">
+    <span class="badge">ODISHA'S #1</span>
     <div class="top-btns">
-      <button type="button" class="pill-btn" onclick="appToggleLang()">&#127760; &#2835;&#2849;&#2876;&#2879;&#2822; / &#2361;&#2367;&#2306;&#2342;&#2368;</button>
-      <button type="button" class="pill-btn" onclick="appOpenModal('modalApi')">&#128273; API Key <span class="dot" id="apiDot"></span></button>
+      <button type="button" class="pill-btn" onclick="toggleLang()">&#127760; <span id="langLabel">&#2835;&#2849;&#2879;&#2822; / &#2361;&#2367;&#2306;&#2342;&#2368;</span></button>
+      <button type="button" class="pill-btn" onclick="openModal('apiModal')"><span class="dot" id="apiDot"></span> &#128273; API Key</button>
     </div>
+  </div>
+  <h1>Deepi Roshan Gyan World</h1>
+  <p id="subTitle">&#2822;&#2849;&#2877;&#2878;&#2856;&#2893;&#2872; &#2870;&#2879;&#2837;&#2893;&#2871;&#2878; &#2835; &#2844;&#2893;&#2846;&#2878;&#2856; &#2844;&#2839;&#2852; (Advance Learning)</p>
+</div>
+
+<div class="cats">
+  <button type="button" class="cat-btn active" onclick="setCat(this, 'Photosynthesis')">&#128300; &#2860;&#2879;&#2844;&#2893;&#2846;&#2878;&#2856;</button>
+  <button type="button" class="cat-btn" onclick="setCat(this, 'Indian Constitution')">&#127757; &#2872;&#2878;&#2862;&#2878;&#2844;&#2879;&#2837;</button>
+  <button type="button" class="cat-btn" onclick="setCat(this, 'Konark Sun Temple')">&#127470;&#127475; &#2861;&#2878;&#2864;&#2852; GK</button>
+  <button type="button" class="cat-btn" onclick="setCat(this, 'Chandrayaan-3')">&#128640; ISRO &amp; Space</button>
+  <button type="button" class="cat-btn" onclick="setCat(this, 'ISRO Achievements')">&#129518; &#2839;&#2851;&#2879;&#2852;</button>
+</div>
+
+<div class="card">
+  <span class="label" id="qLabel">&#2822;&#2858;&#2851;&#2841;&#2893;&#2837; &#2858;&#2893;&#2864;&#2870;&#2893;&#2856; &#2837;&#2879;&#2862;&#2893;&#2860;&#2878; &#2860;&#2879;&#2871;&#2863;&#2876; &#2866;&#2887;&#2838;&#2856;&#2893;&#2852;&#2881;:</span>
+  <div class="input-wrap">
+    <textarea id="qInput" placeholder="Write question here..."></textarea>
+    <button type="button" class="mic-btn" id="micBtn" onclick="startVoice()">&#127908;</button>
+  </div>
+  <div class="chips">
+    <button type="button" class="chip" onclick="pickTopic('Konark Sun Temple')">&#2837;&#2891;&#2851;&#2878;&#2864;&#2893;&#2837; &#2872;&#2882;&#2864;&#2893;&#2863;&#2893;&#2863; &#2862;&#2856;&#2893;&#2854;&#2879;&#2864;</button>
+    <button type="button" class="chip" onclick="pickTopic('Chandrayaan-3')">&#2842;&#2856;&#2893;&#2854;&#2893;&#2864;&#2863;&#2878;&#2856;-3 &#2862;&#2879;&#2870;&#2856;</button>
+    <button type="button" class="chip" onclick="pickTopic('ISRO Achievements')">ISRO &#2864; &#2872;&#2859;&#2867;&#2852;&#2878;</button>
+    <button type="button" class="chip" onclick="pickTopic('Photosynthesis')">&#2858;&#2893;&#2864;&#2837;&#2878;&#2870; &#2872;&#2818;&#2870;&#2893;&#2867;&#2887;&#2871;&#2851;</button>
+    <button type="button" class="chip" onclick="pickTopic('Indian Constitution')">&#2861;&#2878;&#2864;&#2852;&#2864; &#2872;&#2818;&#2860;&#2879;&#2855;&#2878;&#2856;</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn-ans" onclick="getAnswer()">&#10024; Ans &#2854;&#2887;&#2838;</button>
+    <button type="button" class="btn-quiz" onclick="startQuiz()">&#127919; Quiz &#2838;&#2887;&#2867;</button>
   </div>
 </div>
 
-<div class="cat-bar">
-  <button type="button" class="cat-pill active" id="c_all" onclick="appFilterCat('all')">&#127775; All</button>
-  <button type="button" class="cat-pill" id="c_science" onclick="appFilterCat('science')">&#128300; &#2860;&#2879;&#2844;&#2893;&#2846;&#2878;&#2856;</button>
-  <button type="button" class="cat-pill" id="c_social" onclick="appFilterCat('social')">&#127757; &#2872;&#2878;&#2862;&#2878;&#2844;&#2879;&#2837;</button>
-  <button type="button" class="cat-pill" id="c_gk" onclick="appFilterCat('gk')">&#127470;&#127475; &#2861;&#2878;&#2864;&#2852; GK</button>
-  <button type="button" class="cat-pill" id="c_space" onclick="appFilterCat('space')">&#128640; ISRO</button>
-  <button type="button" class="cat-pill" id="c_math" onclick="appFilterCat('math')">&#129518; &#2839;&#2851;&#2879;&#2852;</button>
+<div class="card panel" id="ansPanel">
+  <div class="panel-top">
+    <button type="button" class="btn-back" onclick="closePanels()">&#11013; Back</button>
+    <button type="button" class="btn-speak" onclick="speakAnswer()">&#128266; &#2870;&#2881;&#2851;&#2856;&#2893;&#2852;&#2881;</button>
+  </div>
+  <h3 id="ansTitle" style="margin-bottom:8px;color:#1e3a8a;"></h3>
+  <div class="ans-text" id="ansBody"></div>
 </div>
 
-<div class="container">
-  <div class="status-box" id="statusBar">&#9989; Ready! Tap any topic or write a question.</div>
-
-  <div class="card">
-    <span class="lbl" id="lblPrompt">&#2822;&#2858;&#2851;&#2841;&#2893;&#2837; &#2858;&#2893;&#2864;&#2870;&#2893;&#2856; &#2866;&#2887;&#2838;&#2856;&#2893;&#2852;&#2881; (Write Question):</span>
-    <div class="row">
-      <textarea id="qInput" placeholder="Konark, Chandrayaan-3, ISRO, Photosynthesis..."></textarea>
-      <button type="button" class="mic-btn" id="btnMic" onclick="appStartMic()">&#127908;</button>
-    </div>
-
-    <div class="chips" id="chipsBox">
-      <button type="button" class="chip" id="ch_konark" onclick="appShowTopic('konark')">&#2835;&#2849;&#2876;&#2879;&#2870;&#2878;&#2864; &#2837;&#2891;&#2851;&#2878;&#2864;&#2893;&#2837; &#2872;&#2882;&#2864;&#2893;&#2863;&#2893;&#2863; &#2862;&#2856;&#2893;&#2854;&#2879;&#2864;</button>
-      <button type="button" class="chip" id="ch_chandrayaan" onclick="appShowTopic('chandrayaan')">&#2842;&#2856;&#2893;&#2854;&#2893;&#2864;&#2863;&#2878;&#2856;-&#2919; &#2862;&#2879;&#2870;&#2856;</button>
-      <button type="button" class="chip" id="ch_isro" onclick="appShowTopic('isro')">ISRO &#2864; &#2860;&#2849;&#2876; &#2872;&#2859;&#2867;&#2852;&#2878;</button>
-      <button type="button" class="chip" id="ch_photo" onclick="appShowTopic('photo')">&#2858;&#2893;&#2864;&#2837;&#2878;&#2870; &#2872;&#2818;&#2870;&#2893;&#2867;&#2887;&#2871;&#2851;</button>
-      <button type="button" class="chip" id="ch_const" onclick="appShowTopic('const')">&#2861;&#2878;&#2864;&#2852;&#2864; &#2872;&#2862;&#2893;&#2860;&#2879;&#2855;&#2878;&#2856;</button>
-      <button type="button" class="chip" id="ch_math" onclick="appShowTopic('math')">&#2839;&#2851;&#2879;&#2852; &#2872;&#2882;&#2852;&#2893;&#2864; (Math)</button>
-    </div>
-
-    <div class="btn-grid">
-      <button type="button" class="btn-blue" onclick="appGetAnswer()">&#10024; Ans &#2854;&#2887;&#2838; (Ans Dekha)</button>
-      <button type="button" class="btn-gold" onclick="appStartQuiz()">&#127919; Quiz &#2838;&#2887;&#2867;</button>
-    </div>
+<div class="card panel" id="quizPanel">
+  <div class="panel-top">
+    <button type="button" class="btn-back" onclick="closePanels()">&#11013; Back</button>
+    <span id="quizScore" style="font-weight:800;color:#b45309;">Score: 0/4</span>
   </div>
-
-  <!-- ANSWER PANEL -->
-  <div class="card" id="ansPanel" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <button type="button" class="btn-red" onclick="appCloseAns()">&#11013; Back</button>
-      <div>
-        <button type="button" class="btn-sky" onclick="appSpeak()">&#128266; &#2870;&#2881;&#2851;&#2856;&#2893;&#2852;&#2881;</button>
-        <button type="button" class="btn-sky" style="background:#64748b;" onclick="appStopSpeak()">&#9209; Stop</button>
-      </div>
-    </div>
-    <h3 id="ansTitle" style="color:#1e3a8a; font-size:17px;"></h3>
-    <div id="ansBody" class="ans-box"></div>
-  </div>
-
-  <!-- QUIZ PANEL -->
-  <div class="card" id="quizPanel" style="display:none;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <button type="button" class="btn-red" onclick="appCloseQuiz()">&#11013; Back</button>
-      <span id="quizMeta" style="font-weight:bold; color:#b45309; background:#fef3c7; padding:5px 10px; border-radius:8px; font-size:13px;">Quiz</span>
-    </div>
-    <p id="quizQ" style="font-size:16px; font-weight:bold; margin-bottom:12px;"></p>
-    <button type="button" class="q-opt" id="qopt0" onclick="appPickOpt(0)"></button>
-    <button type="button" class="q-opt" id="qopt1" onclick="appPickOpt(1)"></button>
-    <button type="button" class="q-opt" id="qopt2" onclick="appPickOpt(2)"></button>
-    <button type="button" class="q-opt" id="qopt3" onclick="appPickOpt(3)"></button>
-    <p id="quizMsg" style="font-weight:bold; margin-top:8px; font-size:14.5px;"></p>
-    <button type="button" class="btn-blue" id="btnNextQ" style="width:100%; margin-top:10px; display:none;" onclick="appNextQuiz()">Next Question &#10145;</button>
-  </div>
+  <div class="quiz-q" id="quizQ"></div>
+  <div id="quizOpts"></div>
+  <button type="button" class="btn-ans" id="nextQBtn" style="margin-top:10px;display:none;" onclick="nextQuestion()">Next Question &#10145;</button>
 </div>
 
-<button type="button" class="fab" onclick="appOpenModal('modalGuru')">&#129302;&#128103; English Guru</button>
+<button type="button" class="guru-fab" onclick="openModal('guruModal')">&#129302;&#128103; English Guru</button>
 
-<!-- API MODAL -->
-<div class="modal" id="modalApi">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <button type="button" class="btn-red" onclick="appCloseModal('modalApi')">&#11013; Back</button>
-      <strong style="color:#1e3a8a;">&#128273; Gemini API Key</strong>
+<div class="modal-bg" id="apiModal">
+  <div class="modal">
+    <div class="panel-top">
+      <button type="button" class="btn-back" onclick="closeModal('apiModal')">&#11013; Back</button>
+      <strong>Gemini API Key</strong>
     </div>
-    <p style="font-size:13px; color:#475569;">Save your Google Gemini API Key for live AI answers. Offline topics work even without a key.</p>
-    <input type="text" class="inp" id="apiKeyInput" placeholder="AIzaSy...">
-    <div style="display:flex; gap:8px;">
-      <button type="button" class="btn-blue" onclick="appSaveApi()">&#128190; Save Key</button>
-      <button type="button" class="btn-red" style="background:#64748b;" onclick="appClearApi()">Clear</button>
-    </div>
-  </div>
-</div>
-
-<!-- GURU MODAL -->
-<div class="modal" id="modalGuru">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <button type="button" class="btn-red" onclick="appCloseModal('modalGuru')">&#11013; Back</button>
-      <strong style="color:#7e22ce;">&#129302;&#128103; English Guru</strong>
-    </div>
-    <p style="font-size:13px; color:#475569; margin-bottom:8px;">Write Sambalpuri, Odia, or Hindi sentence to translate into English:</p>
-    <textarea id="guruInput" style="width:100%; min-height:60px;" placeholder="Example: Mu school jauchi / Main school ja raha hoon"></textarea>
-    <div style="display:flex; gap:8px; margin-top:8px;">
-      <button type="button" class="btn-blue" style="background:#7e22ce;" onclick="appTranslateGuru()">&#10024; Translate</button>
-      <button type="button" class="btn-sky" onclick="appSpeakGuru()">&#128266; Listen</button>
-    </div>
-    <div class="ans-box" id="guruOutput" style="font-size:14px;">1. How are you? = Apana kemiti achanti? (Aap kaise hain?)
-2. I am learning English. = Mu English sikhuchi. (Main English seekh raha hoon.)
-3. Thank you very much. = Bahut bahut dhanyabad. (Bahut-bahut dhanyavaad.)</div>
-  </div>
-</div>
-
-<script>
-var currentLang = "or";
-var currentTopic = "konark";
-var qIdx = 0;
-var qScore = 0;
-var qLocked = false;
-var memKey = "";
-
-var offlineDB = {
-  konark: {
-    cat: "social",
-    tor: "Konark Sun Temple (Odisha)",
-    aor: "1. Location: Puri district, Odisha (coast of Bay of Bengal).
-2. Builder: King Narasinghadeva-I of Eastern Ganga Dynasty in 13th Century.
-3. Structure: Built like a giant chariot of Sun God with 24 carved stone wheels and 7 horses.
-4. Honor: Declared a UNESCO World Heritage Site in 1984.",
-    thi: "Konark Surya Mandir (Odisha)",
-    ahi: "1. Sthan: Odisha ke Puri jile mein Bangal ki Khadi ke tat par sthit hai.
-2. Nirman: 13vi shatabdi mein Ganga vansh ke Raja Narasinghadev Pratham ne banwaya tha.
-3. Visheshata: Yeh Surya Dev ke vishal rath ke aakar ka hai jismein 24 pahiye aur 7 ghode hain.
-4. Samman: 1984 mein ise UNESCO World Heritage Site ghoshit kiya gaya."
-  },
-  chandrayaan: {
-    cat: "space",
-    tor: "Chandrayaan-3 Mission (ISRO)",
-    aor: "1. Launch: Launched on 14 July 2023 from Sriharikota using LVM3-M4 rocket.
-2. Historic Landing: On 23 August 2023, India became the FIRST country to land near the Moon's South Pole.
-3. Lander & Rover: Lander is named 'Vikram' and Rover is named 'Pragyan'.
-4. National Space Day: Celebrated every year on 23 August.",
-    thi: "Chandrayaan-3 Mission (ISRO)",
-    ahi: "1. Launch: 14 July 2023 ko Sriharikota se LVM3-M4 rocket dwara launch kiya gaya.
-2. Aitihasik Landing: 23 August 2023 ko Chandrama ke South Pole par utarne wala Bharat duniya ka pehla desh bana.
-3. Lander aur Rover: Lander ka naam 'Vikram' aur Rover ka naam 'Pragyan' hai.
-4. National Space Day: Har saal 23 August ko manaya jata hai."
-  },
-  isro: {
-    cat: "space",
-    tor: "ISRO - Indian Space Research Organisation",
-    aor: "1. Founded: 15 August 1969 by Dr. Vikram Sarabhai. Headquarters: Bengaluru.
-2. Mangalyaan: India became the first nation to reach Mars orbit in its maiden attempt.
-3. Aditya-L1: India's first solar mission to study the Sun.
-4. Record: Launched 104 satellites in a single rocket (PSLV-C37).",
-    thi: "ISRO - Bharatiya Antariksh Anusandhan Sangathan",
-    ahi: "1. Sthapna: 15 August 1969 ko Dr. Vikram Sarabhai dwara. Mukhyalaya: Bengaluru.
-2. Mangalyaan: Pehle hi prayas mein Mangal ki kaksha mein pahunchne wala pehla desh.
-3. Aditya-L1: Surya ke adhyayan ke liye Bharat ka pehla saur mission.
-4. Record: Ek hi rocket (PSLV-C37) se 104 upagrah launch kiye."
-  },
-  photo: {
-    cat: "science",
-    tor: "Photosynthesis (Alokashlesana)",
-    aor: "1. Definition: Process by which green plants make their own food (glucose) using sunlight, water, and carbon dioxide (CO2).
-2. Chlorophyll: Green pigment in leaves that absorbs sunlight.
-3. Output: Releases life-saving Oxygen (O2) into the air.",
-    thi: "Prakash Sanshleshan (Photosynthesis)",
-    ahi: "1. Paribhasha: Hare paudhe surya ke prakash, pani aur carbon dioxide (CO2) ki madad se apna bhojan (glucose) banate hain.
-2. Chlorophyll: Pattiyon mein maujood hara pigment surya ki roshni sokhta hai.
-3. Utpad: Is prakriya mein Oxygen gas bahar nikalti hai."
-  },
-  const: {
-    cat: "gk",
-    tor: "Constitution of India (Bharatiya Sambidhana)",
-    aor: "1. Longest Written Constitution: India has the longest written constitution in the world.
-2. Architect: Dr. B.R. Ambedkar was the Chairman of the Drafting Committee.
-3. Effective Date: Adopted on 26 Nov 1949 and came into full effect on 26 January 1950.",
-    thi: "Bharatiya Samvidhan (Constitution of India)",
-    ahi: "1. Sabse Bada Likhita Samvidhan: Bharat ka samvidhan duniya ka sabse bada likhit samvidhan hai.
-2. Nirmata: Dr. B.R. Ambedkar Drafting Committee ke adhyaksh the.
-3. Lagu Tithi: 26 Nov 1949 ko apnaya gaya aur 26 January 1950 ko poori tarah lagu hua."
-  },
-  math: {
-    cat: "math",
-    tor: "Important Math Formulas",
-    aor: "1. Algebra: (a + b)^2 = a^2 + 2ab + b^2 | (a - b)^2 = a^2 - 2ab + b^2
-2. Circle: Area = pi * r^2 | Circumference = 2 * pi * r
-3. Trigonometry: sin^2(x) + cos^2(x) = 1",
-    thi: "Ganit ke Mahatvapurna Sutra",
-    ahi: "1. Bijganit: (a + b)^2 = a^2 + 2ab + b^2 | (a - b)^2 = a^2 - 2ab + b^2
-2. Vritt (Circle): Kshetrafal = pi * r^2 | Paridhi = 2 * pi * r
-3. Trikonmiti: sin^2(x) + cos^2(x) = 1"
-  }
-};
-
-var quizData = [
-  { q: "1. Konark Sun Temple is located in which district of Odisha?", opts: ["Cuttack", "Puri", "Khordha", "Balasore"], ans: 1 },
-  { q: "2. When did Chandrayaan-3 land on the Moon's South Pole?", opts: ["14 July 2023", "15 August 2023", "23 August 2023", "2 October 2023"], ans: 2 },
-  { q: "3. Where is the headquarters of ISRO located?", opts: ["Mumbai", "Bengaluru", "Hyderabad", "New Delhi"], ans: 1 },
-  { q: "4. Which gas is released by plants during Photosynthesis?", opts: ["Carbon Dioxide", "Nitrogen", "Oxygen", "Hydrogen"], ans: 2 },
-  { q: "5. When did the Constitution of India come into effect?", opts: ["15 Aug 1947", "26 Nov 1949", "26 Jan 1950", "2 Oct 1950"], ans: 2 }
-];
-
-function setMsg(t) {
-  document.getElementById("statusBar").innerHTML = t;
-}
-
-function getSavedKey() {
-  try {
-    var k = localStorage.getItem("dr_gemini_key");
-    if (k) return k;
-  } catch (e) {}
-  return memKey;
-}
-
-function refreshDot() {
-  var k = getSavedKey();
-  document.getElementById("apiDot").style.backgroundColor = (k && k.length > 8) ? "#22c55e" : "#ef4444";
-}
-
-function appToggleLang() {
-  currentLang = (currentLang === "or") ? "hi" : "or";
-  setMsg(currentLang === "or" ? "Language: Odia Selected" : "Language: Hindi Selected");
-  if (document.getElementById("ansPanel").style.display === "block") {
-    appShowTopic(currentTopic);
-  }
-}
-
-function appFilterCat(cat) {
-  var ids = ["all", "science", "social", "gk", "space", "math"];
-  for (var i = 0; i < ids.length; i++) {
-    var el = document.getElementById("c_" + ids[i]);
-    if (el) el.className = (ids[i] === cat) ? "cat-pill active" : "cat-pill";
-  }
-  var map = { ch_konark: "social", ch_chandrayaan: "space", ch_isro: "space", ch_photo: "science", ch_const: "gk", ch_math: "math" };
-  for (var cid in map) {
-    var btn = document.getElementById(cid);
-    if (btn) btn.style.display = (cat === "all" || map[cid] === cat) ? "inline-block" : "none";
-  }
-  setMsg("Category: " + cat.toUpperCase());
-}
-
-function appShowTopic(id) {
-  var item = offlineDB[id];
-  if (!item) return;
-  currentTopic = id;
-  document.getElementById("quizPanel").style.display = "none";
-  document.getElementById("ansPanel").style.display = "block";
-  document.getElementById("ansTitle").innerHTML = (currentLang === "or") ? item.tor : item.thi;
-  document.getElementById("ansBody").innerHTML = (currentLang === "or") ? item.aor : item.ahi;
-  setMsg("Showing Offline Topic: " + item.tor);
-}
-
-function appCloseAns() {
-  appStopSpeak();
-  document.getElementById("ansPanel").style.display = "none";
-}
-
-function appGetAnswer() {
-  var raw = document.getElementById("qInput").value;
-  var low = raw.toLowerCase();
-  if (!raw || raw.replace(/\s+/g, "") === "") {
-    setMsg("Please write a question or tap a topic chip!");
-    return;
-  }
-  if (low.indexOf("konark") !== -1) { appShowTopic("konark"); return; }
-  if (low.indexOf("chandrayaan") !== -1) { appShowTopic("chandrayaan"); return; }
-  if (low.indexOf("isro") !== -1) { appShowTopic("isro"); return; }
-  if (low.indexOf("photo") !== -1) { appShowTopic("photo"); return; }
-  if (low.indexOf("const") !== -1 || low.indexOf("samvidhan") !== -1 || low.indexOf("sambidhan") !== -1) { appShowTopic("const"); return; }
-  if (low.indexOf("math") !== -1 || low.indexOf("formula") !== -1) { appShowTopic("math"); return; }
-
-  var key = getSavedKey();
-  if (!key) {
-    document.getElementById("quizPanel").style.display = "none";
-    document.getElementById("ansPanel").style.display = "block";
-    document.getElementById("ansTitle").innerHTML = "API Key Required";
-    document.getElementById("ansBody").innerHTML = "No Gemini API Key found. Tap API Key at the top right to save your key, OR tap any of the 6 offline topic buttons above.";
-    setMsg("No API Key saved");
-    return;
-  }
-
-  document.getElementById("quizPanel").style.display = "none";
-  document.getElementById("ansPanel").style.display = "block";
-  document.getElementById("ansTitle").innerHTML = "Gemini AI Answer:";
-  document.getElementById("ansBody").innerHTML = "Loading answer... Please wait...";
-  setMsg("Asking Gemini AI...");
-
-  var xhr = new XMLHttpRequest();
-  xhr.open("POST", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key), true);
-  xhr.setRequestHeader("Content-Type", "application/json");
-  xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4) {
-      if (xhr.status === 200) {
-        try {
-          var data = JSON.parse(xhr.responseText);
-          document.getElementById("ansBody").innerHTML = data.candidates[0].content.parts[0].text;
-          setMsg("AI Answer Ready!");
-        } catch (e) {
-          document.getElementById("ansBody").innerHTML = "Response Error.";
-        }
-      } else {
-        document.getElementById("ansBody").innerHTML = "API Error (" + xhr.status + "): Check Internet or API Key.";
-        setMsg("API Error " + xhr.status);
-      }
-    }
-  };
-  var prefix = (currentLang === "or") ? "Explain clearly in simple Odia language: " : "Explain clearly in simple Hindi language: ";
-  xhr.send(JSON.stringify({ contents: [{ parts: [{ text: prefix + raw }] }] }));
-}
-
-function appStartMic() {
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    setMsg("Voice Mic not supported in this viewer. Please type.");
-    return;
-  }
-  try {
-    var rec = new SR();
-    rec.lang = (currentLang === "or") ? "or-IN" : "hi-IN";
-    setMsg("Listening... Speak now...");
-    rec.onresult = function(e) {
-      document.getElementById("qInput").value = e.results[0][0].transcript;
-      setMsg("Voice captured!");
-    };
-    rec.onerror = function() { setMsg("Mic error. Please allow Mic permission or type."); };
-    rec.start();
-  } catch (e) {
-    setMsg("Mic blocked by viewer.");
-  }
-}
-
-function appSpeak() {
-  var txt = document.getElementById("ansBody").innerText || document.getElementById("ansBody").textContent;
-  try {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(txt);
-      u.lang = "hi-IN";
-      window.speechSynthesis.speak(u);
-      setMsg("Speaking...");
-    } else {
-      setMsg("Audio not supported here.");
-    }
-  } catch (e) {}
-}
-
-function appStopSpeak() {
-  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
-}
-
-function appStartQuiz() {
-  qIdx = 0;
-  qScore = 0;
-  document.getElementById("ansPanel").style.display = "none";
-  document.getElementById("quizPanel").style.display = "block";
-  renderQuizStep();
-  setMsg("Quiz Started!");
-}
-
-function appCloseQuiz() {
-  document.getElementById("quizPanel").style.display = "none";
-}
-
-function renderQuizStep() {
-  qLocked = false;
-  var item = quizData[qIdx];
-  document.getElementById("quizMeta").innerHTML = "Q " + (qIdx + 1) + "/" + quizData.length + " | Score: " + qScore;
-  document.getElementById("quizQ").innerHTML = item.q;
-  document.getElementById("quizMsg").innerHTML = "";
-  document.getElementById("btnNextQ").style.display = "none";
-  for (var i = 0; i < 4; i++) {
-    var b = document.getElementById("qopt" + i);
-    b.innerHTML = item.opts[i];
-    b.style.backgroundColor = "#f8fafc";
-    b.style.borderColor = "#cbd5e1";
-  }
-}
-
-function appPickOpt(idx) {
-  if (qLocked) return;
-  qLocked = true;
-  var item = quizData[qIdx];
-  if (idx === item.ans) {
-    document.getElementById("qopt" + idx).style.backgroundColor = "#dcfce7";
-    document.getElementById("qopt" + idx).style.borderColor = "#16a34a";
-    document.getElementById("quizMsg").innerHTML = "Correct Answer!";
-    qScore++;
-  } else {
-    document.getElementById("qopt" + idx).style.backgroundColor = "#fee2e2";
-    document.getElementById("qopt" + idx).style.borderColor = "#dc2626";
-    document.getElementById("qopt" + item.ans).style.backgroundColor = "#dcfce7";
-    document.getElementById("qopt" + item.ans).style.borderColor = "#16a34a";
-    document.getElementById("quizMsg").innerHTML = "Wrong! Green option is correct.";
-  }
-  document.getElementById("quizMeta").innerHTML = "Q " + (qIdx + 1) + "/" + quizData.length + " | Score: " + qScore;
-  if (qIdx < quizData.length - 1) {
-    document.getElementById("btnNextQ").style.display = "block";
-  } else {
-    document.getElementById("quizMsg").innerHTML += " | Final Score: " + qScore + "/" + quizData.length;
-  }
-}
-
-function appNextQuiz() {
-  qIdx++;
-  renderQuizStep();
-}
-
-function appOpenModal(id) {
-  document.getElementById(id).style.display = "block";
-  if (id === "modalApi") {
-    document.getElementById("apiKeyInput").value = getSavedKey();
-  }
-}
-
-function appCloseModal(id) {
-  appStopSpeak();
-  document.getElementById(id).style.display = "none";
-}
-
-function appSaveApi() {
-  var val = document.getElementById("apiKeyInput").value.replace(/\s+/g, "");
-  if (!val) { setMsg("Enter API Key first!"); return; }
-  memKey = val;
-  try { localStorage.setItem("dr_gemini_key", val); } catch (e) {}
-  refreshDot();
-  appCloseModal("modalApi");
-  setMsg("API Key Saved!");
-}
-
-function appClearApi() {
-  memKey = "";
-  try { localStorage.removeItem("dr_gemini_key"); } catch (e) {}
-  document.getElementById("apiKeyInput").value = "";
-  refreshDot();
-  setMsg("API Key Cleared!");
-}
-
-function appTranslateGuru() {
-  var txt = document.getElementById("guruInput").value;
-  if (!txt) return;
-  var key = getSavedKey();
-  if (!key) {
-    document.getElementById("guruOutput").innerHTML = "Save your Gemini API Key at the top to translate any Sambalpuri, Odia, or Hindi sentence into English!";
-    return;
-  }
-  document.getElementById("guruOutput").innerHTML = "Translating...";
-  var xhr = new XMLHttpRequest();
-  xhr.open("POST", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key), true);
-  xhr.setRequestHeader("Content-Type", "application/json");
-  xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4 && xhr.status === 200) {
-      try {
-        var d = JSON.parse(xhr.responseText);
-        document.getElementById("guruOutput").innerHTML = d.candidates[0].content.parts[0].text;
-      } catch (e) {}
-    }
-  };
-  xhr.send(JSON.stringify({ contents: [{ parts: [{ text: "Translate this Sambalpuri/Odia/Hindi sentence into natural English with simple grammar explanation: " + txt }] }] }));
-}
-
-function appSpeakGuru() {
-  var txt = document.getElementById("guruOutput").innerText || document.getElementById("guruOutput").textContent;
-  try {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(txt);
-      u.lang = "en-US";
-      window.speechSynthesis.speak(u);
-    }
-  } catch (e) {}
-}
-
-refreshDot();
-</script>
-</body>
-</html>
