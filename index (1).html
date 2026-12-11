@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Deepi Roshan Gyan World</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #eef2ff; color: #1e293b; padding-bottom: 90px; }
+  .status-bar { background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 700; text-align: center; padding: 6px; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; padding: 18px 16px 22px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 15px rgba(30,58,138,0.25); }
+  .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .badge { background: #facc15; color: #1e3a8a; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 20px; }
+  .top-btns { display: flex; gap: 8px; }
+  .pill-btn { background: #fff; color: #1e3a8a; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .pill-btn:active { transform: scale(0.95); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .dot.online { background: #22c55e; }
+  .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .header p { font-size: 13px; opacity: 0.92; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 6px; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-btn { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .cat-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .card { background: #fff; margin: 12px 16px; padding: 16px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  .label { font-size: 14px; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; display: block; }
+  .input-wrap { display: flex; gap: 8px; align-items: stretch; }
+  textarea { flex: 1; border: 2px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 15px; resize: none; height: 78px; outline: none; }
+  textarea:focus { border-color: #3b82f6; }
+  .mic-btn { width: 52px; background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mic-btn.listening { background: #fee2e2; border-color: #ef4444; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .chip:active { background: #dbeafe; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn-ans { flex: 1; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-quiz { flex: 1; background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .panel { display: none; }
+  .panel.show { display: block; }
+  .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+  .btn-back { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-speak { background: #dcfce7; color: #15803d; border: 1px solid #86efac; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .ans-text { font-size: 15px; line-height: 1.65; color: #1e293b; white-space: pre-line; }
+  .quiz-q { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #1e3a8a; }
+  .opt-btn { width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 12px; border-radius: 12px; margin-bottom: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .opt-btn.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+  .guru-fab { position: fixed; bottom: 18px; right: 16px; background: linear-gradient(135deg, #ec4899, #7e22ce); color: #fff; border: none; padding: 13px 18px; border-radius: 30px; font-size: 14px; font-weight: 800; box-shadow: 0 6px 20px rgba(126,34,206,0.4); cursor: pointer; z-index: 50; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.show { display: flex; }
+  .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .modal input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 14px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<div class="status-bar" id="statusBar">Ready! &#128640; Tap any button below</div>
+
+<div class="header">
+  <div class="top-row">
+    <span class="badge">ODISHA'S #1</span>
+    <div class="top-btns">
+      <button type="button" class="pill-btn" id="btnLang">&#127760; <span id="langLabel">&#2835;&#2849;&#2879;&#2822; / &#2361;&#2367;&#2306;&#2342;&#2368;</span></button>
+      <button type="button" class="pill-btn" id="btnApiOpen"><span class="dot" id="apiDot"></span> &#128273; API Key</button>
+    </div>
+  </div>
+  <h1>Deepi Roshan Gyan World</h1>
+  <p id="subTitle">&#2822;&#2849;&#2877;&#2878;&#2856;&#2893;&#2872; &#2870;&#2879;&#2837;&#2893;&#2871;&#2878; &#2835; &#2844;&#2893;&#2846;&#2878;&#2856; &#2844;&#2839;&#2852; (Advance Learning)</p>
+</div>
+
+<div class="cats">
+  <button type="button" class="cat-btn active" data-topic="Photosynthesis">&#128300; &#2860;&#2879;&#2844;&#2893;&#2846;&#2878;&#2856;</button>
+  <button type="button" class="cat-btn" data-topic="Indian Constitution">&#127757; &#2872;&#2878;&#2862;&#2878;&#2844;&#2879;&#2837;</button>
+  <button type="button" class="cat-btn" data-topic="Konark Sun Temple">&#127470;&#127475; &#2861;&#2878;&#2864;&#2852; GK</button>
+  <button type="button" class="cat-btn" data-topic="Chandrayaan-3">&#128640; ISRO &amp; Space</button>
+  <button type="button" class="cat-btn" data-topic="ISRO Achievements">&#129518; &#2839;&#2851;&#2879;&#2852;</button>
+</div>
+
+<div class="card">
+  <span class="label" id="qLabel">&#2822;&#2858;&#2851;&#2841;&#2893;&#2837; &#2858;&#2893;&#2864;&#2870;&#2893;&#2856; &#2837;&#2879;&#2862;&#2893;&#2860;&#2878; &#2860;&#2879;&#2871;&#2863;&#2876; &#2866;&#2887;&#2838;&#2856;&#2893;&#2852;&#2881;:</span>
+  <div class="input-wrap">
+    <textarea id="qInput" placeholder="Write question here..."></textarea>
+    <button type="button" class="mic-btn" id="micBtn">&#127908;</button>
+  </div>
+  <div class="chips">
+    <button type="button" class="chip" data-topic="Konark Sun Temple">&#2837;&#2891;&#2851;&#2878;&#2864;&#2893;&#2837; &#2872;&#2882;&#2864;&#2893;&#2863;&#2893;&#2863; &#2862;&#2856;&#2893;&#2854;&#2879;&#2864;</button>
+    <button type="button" class="chip" data-topic="Chandrayaan-3">&#2842;&#2856;&#2893;&#2854;&#2893;&#2864;&#2863;&#2878;&#2856;-3 &#2862;&#2879;&#2870;&#2856;</button>
+    <button type="button" class="chip" data-topic="ISRO Achievements">ISRO &#2864; &#2872;&#2859;&#2867;&#2852;&#2878;</button>
+    <button type="button" class="chip" data-topic="Photosynthesis">&#2858;&#2893;&#2864;&#2837;&#2878;&#2870; &#2872;&#2818;&#2870;&#2893;&#2867;&#2887;&#2871;&#2851;</button>
+    <button type="button" class="chip" data-topic="Indian Constitution">&#2861;&#2878;&#2864;&#2852;&#2864; &#2872;&#2818;&#2860;&#2879;&#2855;&#2878;&#2856;</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn-ans" id="btnAns">&#10024; Ans &#2854;&#2887;&#2838;</button>
+    <button type="button" class="btn-quiz" id="btnQuiz">&#127919; Quiz &#2838;&#2887;&#2867;</button>
+  </div>
+</div>
+
+<div class="card panel" id="ansPanel">
+  <div class="panel-top">
+    <button type="button" class="btn-back" id="btnAnsBack">&#11013; Back</button>
+    <button type="button" class="btn-speak" id="btnSpeak">&#128266; &#2870;&#2881;&#2851;&#2856;&#2893;&#2852;&#2881;</button>
+  </div>
+  <h3 id="ansTitle" style="margin-bottom:8px;color:#1e3a8a;"></h3>
+  <div class="ans-text" id="ansBody"></div>
+</div>
+
+<div class="card panel" id="quizPanel">
+  <div class="panel-top">
+    <button type="button" class="btn-back" id="btnQuizBack">&#11013; Back</button>
+    <span id="quizScore" style="font-weight:800;color:#b45309;">Score: 0/4</span>
+  </div>
+  <div class="quiz-q" id="quizQ"></div>
+  <div id="quizOpts"></div>
+  <button type="button" class="btn-ans" id="nextQBtn" style="margin-top:10px;display:none;">Next Question &#10145;</button>
+</div>
+
+<button type="button" class="guru-fab" id="btnGuruOpen">&#129302;&#128103; English Guru</button>
+
+<div class="modal-bg" id="apiModal">
+  <div class="modal">
+    <div class="panel-top">
+      <button type="button" class="btn-back" id="btnApiClose">&#11013; Back</button>
+      <strong>Gemini API Key</strong>
+    </div>
+    <p style="font-size:13px;color:#475569;">Paste your free Google Gemini API Key below for live answers on any topic:</p>
+    <input type="text" id="apiInput" placeholder="AIzaSy...">
+    <button type="button" class="btn-ans" style="width:100%;" id="btnSaveKey">&#128190; Save Key</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="guruModal">
+  <div class="modal">
+    <div class="panel-top">
+      <button type="button" class="btn-back" id="btnGuruClose">&#11013; Back</button>
+      <strong>&#128103; English Guru</strong>
+    </div>
+    <p style="font-size:13px;color:#475569;">Write in Odia, Sambalpuri or Hindi to learn English:</p>
+    <input type="text" id="guruInput" placeholder="e.g. Tume kana karucha? / Tum kya kar rahe ho?">
+    <button type="button" class="btn-ans" style="width:100%;" id="btnRunGuru">Translate to English</button>
+    <div id="guruOut" style="margin-top:12px;font-size:14px;line-height:1.5;color:#1e293b;background:#f8fafc;padding:10px;border-radius:10px;"></div>
+  </div>
+</div>
+
+<script>
+var currentLang = "or";
+var savedApiKey = "";
+var quizIdx = 0;
+var quizPoints = 0;
+
+try {
+  var k = localStorage.getItem("deepi_gemini_key");
+  if (k) {
+    savedApiKey = k;
+    document.getElementById("apiDot").className = "dot online";
+  }
+} catch (e) {}
+
+var KB = {
+  "Konark Sun Temple": {
+    or: "• କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର ଓଡ଼ିଶାର ପୁରୀ ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ।
+• ଏହାକୁ ୧୩ଶ ଶତାବ୍ଦୀରେ ରାଜା ପ୍ରଥମ ନରସିଂହଦେବ ନିର୍ମାଣ କରିଥିଲେ।
+• ଏହି ମନ୍ଦିରରେ ୨୪ଟି ପଥର ଚକ ଓ ୭ଟି ଘୋଡ଼ା ରହିଛି।
+• ଏହା UNESCO ବିଶ୍ୱ ଐତିହ୍ୟ ସ୍ଥଳୀ (World Heritage Site) ଅଟେ।",
+    hi: "• कोणार्क सूर्य मंदिर ओड़िशा के पुरी जिले में स्थित है।
+• इसे 13वीं शताब्दी में राजा नरसिंहदेव प्रथम ने बनवाया था।
+• यह सूर्य देव के 24 पहियों और 7 घोड़ों वाले रथ के आकार में बना है।
+• इसे 'Black Pagoda' भी कहा जाता है और यह UNESCO विश्व धरोहर स्थल है।"
+  },
+  "Chandrayaan-3": {
+    or: "• ଚନ୍ଦ୍ରଯାନ-୩ ଭାରତର ତୃତୀୟ ଚନ୍ଦ୍ର ମିଶନ ଅଟେ।
+• ୨୩ ଅଗଷ୍ଟ ୨୦୨୩ ରେ ଏହା ଚନ୍ଦ୍ରର ଦକ୍ଷିଣ ମେରୁରେ ସଫଳତାର ସହ ଅବତରଣ କରିଥିଲା।
+• ଏହାର ଲ୍ୟାଣ୍ଡର ନାମ 'ବିକ୍ରମ' ଓ ରୋଭର ନାମ 'ପ୍ରଜ୍ଞାନ' ଅଟେ।",
+    hi: "• चंद्रयान-3 भारत का तीसरा चंद्र मिशन है।
+• 23 अगस्त 2023 को इसने चांद के दक्षिणी ध्रुव पर सफल लैंडिंग की।
+• इसके लैंडर का नाम 'विक्रम' और रोवर का नाम 'प्रज्ञान' है।"
+  },
+  "ISRO Achievements": {
+    or: "• ISRO ର ପୂରା ନାମ Indian Space Research Organisation ଅଟେ।
+• ଏହା ୧୫ ଅଗଷ୍ଟ ୧୯୬୯ ରେ ପ୍ରତିଷ୍ଠା ହୋଇଥିଲା।
+• ମଙ୍ଗଳଯାନ, ଚନ୍ଦ୍ରଯାନ-୩ ଓ ଆଦିତ୍ୟ-L1 ISRO ର ବଡ଼ ସଫଳତା ଅଟେ।",
+    hi: "• ISRO का पूरा नाम Indian Space Research Organisation है।
+• इसकी स्थापना 15 अगस्त 1969 को हुई थी।
+• मंगलयान, चंद्रयान-3 और आदित्य-L1 इसकी बड़ी उपलब्धियां हैं।"
+  },
+  "Photosynthesis": {
+    or: "• ସବୁଜ ଉଦ୍ଭିଦ ସୂର୍ଯ୍ୟାଲୋକ, ଜଳ ଓ ଅଙ୍ଗାରକାମ୍ଳ ସାହାଯ୍ୟରେ ଖାଦ୍ୟ ପ୍ରସ୍ତୁତ କରିଥାନ୍ତି।
+• ଏହି ପ୍ରକ୍ରିୟାକୁ ଆଲୋକ ସଂଶ୍ଳେଷଣ (Photosynthesis) କୁହାଯାଏ।
+• ଏହା ଦ୍ୱାରା ବାୟୁମଣ୍ଡଳକୁ ଅମ୍ଳଜାନ (Oxygen) ମିଳିଥାଏ।",
+    hi: "• हरे पौधे सूर्य के प्रकाश, जल और कार्बन डाइऑक्साइड से अपना भोजन बनाते हैं।
+• इस प्रक्रिया को प्रकाश संश्लेषण (Photosynthesis) कहते हैं।
+• इससे वातावरण में ऑक्सीजन गैस निकलती है।"
+  },
+  "Indian Constitution": {
+    or: "• ଭାରତର ସଂବିଧାନ ୨୬ ନଭେମ୍ବର ୧୯୪୯ ରେ ଗୃହୀତ ଓ ୨୬ ଜାନୁଆରୀ ୧୯୫୦ ରେ କାର୍ଯ୍ୟକାରୀ ହୋଇଥିଲା।
+• ଡଃ ବି.ଆର୍. ଆମ୍ବେଦକରଙ୍କୁ ସଂବିଧାନର ଜନକ କୁହାଯାଏ।",
+    hi: "• भारत का संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 को लागू हुआ।
+• डॉ. भीमराव अंबेडकर को संविधान का जनक कहा जाता है।"
+  }
+};
+
+var QUIZ = [
+  { q: "1. Where is Konark Sun Temple located?", opts: ["Puri, Odisha", "Bhopal, MP", "Jaipur, Rajasthan", "Patna, Bihar"], ans: 0 },
+  { q: "2. What is the name of Chandrayaan-3 Lander?", opts: ["Pragyan", "Vikram", "Aditya", "Gagan"], ans: 1 },
+  { q: "3. Which gas do plants release in Photosynthesis?", opts: ["Nitrogen", "Carbon Dioxide", "Oxygen", "Hydrogen"], ans: 2 },
+  { q: "4. Who is known as the Father of Indian Constitution?", opts: ["Mahatma Gandhi", "Dr. B.R. Ambedkar", "Sardar Patel", "Nehru"], ans: 1 }
+];
+
+function setStatus(txt) {
+  document.getElementById("statusBar").innerHTML = txt;
+}
+
+function closePanels() {
+  document.getElementById("ansPanel").className = "card panel";
+  document.getElementById("quizPanel").className = "card panel";
+  setStatus("Ready!");
+}
+
+function pickTopic(topic) {
+  document.getElementById("qInput").value = topic;
+  setStatus("Selected: " + topic);
+}
+
+document.getElementById("btnLang").onclick = function() {
+  currentLang = (currentLang === "or") ? "hi" : "or";
+  setStatus("Language: " + (currentLang === "or" ? "Odia" : "Hindi"));
+};
+
+document.getElementById("btnApiOpen").onclick = function() {
+  document.getElementById("apiInput").value = savedApiKey;
+  document.getElementById("apiModal").className = "modal-bg show";
+};
+
+document.getElementById("btnApiClose").onclick = function() {
+  document.getElementById("apiModal").className = "modal-bg";
+};
+
+document.getElementById("btnSaveKey").onclick = function() {
+  var val = document.getElementById("apiInput").value.trim();
+  savedApiKey = val;
+  try { localStorage.setItem("deepi_gemini_key", val); } catch (e) {}
+  document.getElementById("apiDot").className = val ? "dot online" : "dot";
+  document.getElementById("apiModal").className = "modal-bg";
+  setStatus(val ? "API Key Saved!" : "API Key Cleared");
+};
+
+document.getElementById("btnGuruOpen").onclick = function() {
+  document.getElementById("guruModal").className = "modal-bg show";
+};
+
+document.getElementById("btnGuruClose").onclick = function() {
+  document.getElementById("guruModal").className = "modal-bg";
+};
+
+document.getElementById("btnAnsBack").onclick = closePanels;
+document.getElementById("btnQuizBack").onclick = closePanels;
+
+var catBtns = document.querySelectorAll(".cat-btn");
+for (var i = 0; i < catBtns.length; i++) {
+  catBtns[i].onclick = function() {
+    for (var j = 0; j < catBtns.length; j++) { catBtns[j].className = "cat-btn"; }
+    this.className = "cat-btn active";
+    pickTopic(this.getAttribute("data-topic"));
+  };
+}
+
+var chipBtns = document.querySelectorAll(".chip");
+for (var c = 0; c < chipBtns.length; c++) {
+  chipBtns[c].onclick = function() {
+    pickTopic(this.getAttribute("data-topic"));
+  };
+}
+
+document.getElementById("btnAns").onclick = function() {
+  var q = document.getElementById("qInput").value.trim();
+  if (!q) { q = "Konark Sun Temple"; document.getElementById("qInput").value = q; }
+  closePanels();
+  document.getElementById("ansPanel").className = "card panel show";
+  document.getElementById("ansTitle").innerText = q;
+
+  if (KB[q]) {
+    document.getElementById("ansBody").innerText = KB[q][currentLang];
+    setStatus("Loaded Offline Answer!");
+    return;
+  }
+
+  if (!savedApiKey) {
+    document.getElementById("ansBody").innerText = "Offline mode supports the 5 topic buttons above.\n\nTo get answers for ANY custom question, tap 'API Key' at the top and save your free Gemini API Key!";
+    setStatus("Add API Key for custom questions");
+    return;
+  }
+
+  document.getElementById("ansBody").innerText = "Thinking with Gemini AI...";
+  setStatus("Asking Gemini AI...");
+  var langName = (currentLang === "or") ? "Odia" : "Hindi";
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(savedApiKey), true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var res = JSON.parse(xhr.responseText);
+          document.getElementById("ansBody").innerText = res.candidates[0].content.parts[0].text;
+          setStatus("Answer Ready!");
+        } catch (err) {
+          document.getElementById("ansBody").innerText = "Error reading response.";
+        }
+      } else {
+        document.getElementById("ansBody").innerText = "API Error (" + xhr.status + "). Check your API Key.";
+      }
+    }
+  };
+  xhr.send(JSON.stringify({
+    contents: [{ parts: [{ text: "Explain in simple bullet points in " + langName + " language for a student: " + q }] }]
+  }));
+};
+
+function renderQuestion() {
+  document.getElementById("quizScore").innerText = "Score: " + quizPoints + "/" + QUIZ.length;
+  document.getElementById("nextQBtn").style.display = "none";
+  if (quizIdx >= QUIZ.length) {
+    document.getElementById("quizQ").innerText = "Quiz Completed! Your Score: " + quizPoints + " out of " + QUIZ.length;
+    document.getElementById("quizOpts").innerHTML = "";
+    return;
+  }
+  var item = QUIZ[quizIdx];
+  document.getElementById("quizQ").innerText = item.q;
+  var optsDiv = document.getElementById("quizOpts");
+  optsDiv.innerHTML = "";
+  for (var i = 0; i < item.opts.length; i++) {
+    (function(idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn";
+      b.innerText = item.opts[idx];
+      b.onclick = function() {
+        var allOpts = optsDiv.querySelectorAll(".opt-btn");
+        for (var k = 0; k < allOpts.length; k++) { allOpts[k].disabled = true; }
+        if (idx === item.ans) {
+          b.className = "opt-btn correct";
+          quizPoints++;
+        } else {
+          b.className = "opt-btn wrong";
+          allOpts[item.ans].className = "opt-btn correct";
+        }
+        document.getElementById("quizScore").innerText = "Score: " + quizPoints + "/" + QUIZ.length;
+        document.getElementById("nextQBtn").style.display = "block";
+      };
+      optsDiv.appendChild(b);
+    })(i);
+  }
+}
+
+document.getElementById("btnQuiz").onclick = function() {
+  closePanels();
+  quizIdx = 0;
+  quizPoints = 0;
+  document.getElementById("quizPanel").className = "card panel show";
+  renderQuestion();
+};
+
+document.getElementById("nextQBtn").onclick = function() {
+  quizIdx++;
+  renderQuestion();
+};
+
+document.getElementById("btnSpeak").onclick = function() {
+  var txt = document.getElementById("ansBody").innerText;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    window.speechSynthesis.speak(u);
+    setStatus("Speaking...");
+  } catch (e) {
+    setStatus("Voice not supported on this device");
+  }
+};
+
+document.getElementById("micBtn").onclick = function() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    setStatus("Voice typing not supported here - type in box");
+    return;
+  }
+  var rec = new SR();
+  rec.lang = (currentLang === "or") ? "or-IN" : "hi-IN";
+  document.getElementById("micBtn").className = "mic-btn listening";
+  setStatus("Listening... Speak now");
+  rec.onresult = function(e) {
+    document.getElementById("qInput").value = e.results[0][0].transcript;
+    document.getElementById("micBtn").className = "mic-btn";
+    setStatus("Voice captured!");
+  };
+  rec.onerror = function() {
+    document.getElementById("micBtn").className = "mic-btn";
+    setStatus("Mic stopped - try again");
+  };
+  rec.start();
+};
+
+document.getElementById("btnRunGuru").onclick = function() {
+  var txt = document.getElementById("guruInput").value.trim();
+  if (!txt) return;
+  var out = document.getElementById("guruOut");
+  if (!savedApiKey) {
+    out.innerText = "English: What are you doing?\nTip: Save your free Gemini API Key at the top to translate ANY Sambalpuri, Odia, or Hindi sentence!";
+    return;
+  }
+  out.innerText = "Translating...";
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(savedApiKey), true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      try {
+        var res = JSON.parse(xhr.responseText);
+        out.innerText = res.candidates[0].content.parts[0].text;
+      } catch (e) { out.innerText = "Error translating."; }
+    }
+  };
+  xhr.send(JSON.stringify({
+    contents: [{ parts: [{ text: "Translate this Sambalpuri/Odia/Hindi sentence into natural English and explain grammar simply: " + txt }] }]
+  }));
+};
+</script>
+</body>
+</html>
